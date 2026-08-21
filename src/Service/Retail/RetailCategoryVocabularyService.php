@@ -5,16 +5,11 @@ declare(strict_types=1);
 namespace App\Retailing\Service\Retail;
 
 use App\Cataloging\ServiceInterface\CatalogCategoryLookupServiceInterface;
-use App\Cataloging\ServiceInterface\CatalogCatalogTreeReadServiceInterface;
 use App\Retailing\Enum\Retail\RetailKind;
 
 final readonly class RetailCategoryVocabularyService
 {
-    public function __construct(
-        private CatalogCategoryLookupServiceInterface $categoryLookup,
-        private CatalogCatalogTreeReadServiceInterface $legacyCatalogTree,
-    ) {
-    }
+    public function __construct(private CatalogCategoryLookupServiceInterface $categoryLookup) {}
 
     /** @return array<string, array<string, string>> */
     public function choices(): array
@@ -47,7 +42,7 @@ final readonly class RetailCategoryVocabularyService
         } catch (\Throwable) {
         }
 
-        return $this->legacyChoices($this->legacyCatalogCode($kind));
+        return [];
     }
 
     public function contains(RetailKind $kind, string $typePath): bool
@@ -90,50 +85,4 @@ final readonly class RetailCategoryVocabularyService
         return $choices;
     }
 
-    /** @return array<string, string> */
-    private function legacyChoices(string $catalogCode): array
-    {
-        try {
-            $tree = $this->legacyCatalogTree->byCode($catalogCode);
-        } catch (\Throwable) {
-            return [];
-        }
-        $nodes = $tree['nodes'] ?? null;
-
-        return is_array($nodes) ? $this->flattenLegacyNodes($nodes) : [];
-    }
-
-    /** @param array<int, mixed> $nodes @return array<string, string> */
-    private function flattenLegacyNodes(array $nodes, string $labelPrefix = '', string $pathPrefix = ''): array
-    {
-        $choices = [];
-        foreach ($nodes as $node) {
-            if (!is_array($node)) {
-                continue;
-            }
-            $title = isset($node['title']) && is_scalar($node['title']) ? trim((string) $node['title']) : '';
-            $slug = isset($node['slug']) && is_scalar($node['slug']) ? strtolower(trim((string) $node['slug'])) : '';
-            if ('' === $slug || '' === $title) {
-                continue;
-            }
-            $choiceLabel = '' === $labelPrefix ? $title : $labelPrefix.' › '.$title;
-            $typePath = '' === $pathPrefix ? $slug : $pathPrefix.'/'.$slug;
-            $choices[$choiceLabel] = $typePath;
-            $children = $node['children'] ?? null;
-            if (is_array($children)) {
-                $choices += $this->flattenLegacyNodes($children, $choiceLabel, $typePath);
-            }
-        }
-
-        return $choices;
-    }
-
-    private function legacyCatalogCode(RetailKind $kind): string
-    {
-        return match ($kind) {
-            RetailKind::Task, RetailKind::Service => 'services',
-            RetailKind::Goods => 'products',
-            RetailKind::Project => 'projects',
-        };
-    }
 }

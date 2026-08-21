@@ -60,23 +60,11 @@ final class RetailMarketplaceFixtures extends Fixture implements FixtureGroupInt
             }
 
             foreach ($offerings as [$categorySlug, $title, $startingAmount, $minimumAmount, $serviceCallAmount]) {
-                $legacyPath = $manager->getConnection()->fetchOne(
-                    <<<'SQL'
-SELECT category.path
-FROM category
-JOIN catalog ON catalog.id = category.catalog_id
-WHERE catalog.object_code = 'services'
-  AND category.slug = :slug
-  AND category.published = TRUE
-LIMIT 1
-SQL,
-                    ['slug' => $categorySlug],
-                );
-                if (!is_string($legacyPath) || '' === $legacyPath) {
+                $typePath = $this->typePath($manager, 'service', $categorySlug);
+                if (null === $typePath) {
                     continue;
                 }
 
-                $typePath = $this->canonicalTypePath($legacyPath, 'services');
                 $retail = $manager->getRepository(RetailEntity::class)->findOneBy([
                     'ownerType' => 'vendor',
                     'owner' => (string) $vendorId,
@@ -129,22 +117,56 @@ SQL,
         $manager->flush();
     }
 
-    private function canonicalTypePath(string $legacyPath, string $catalogCode): string
+    private function typePath(EntityManagerInterface $manager, string $categoryCode, string $typeCode): ?string
     {
-        $segments = explode('.', $legacyPath);
-        if (($segments[0] ?? null) === $catalogCode) {
-            array_shift($segments);
+        $metadataJson = $manager->getConnection()->fetchOne(
+            <<<'SQL'
+SELECT category.metadata::text
+FROM category
+JOIN catalog ON catalog.id = category.catalog_id
+WHERE catalog.object_code = 'retailing'
+  AND catalog.tenant = 'default'
+  AND category.slug = :categoryCode
+  AND category.parent_id IS NULL
+  AND category.published = TRUE
+  AND category.workflow_state = 'published'
+LIMIT 1
+SQL,
+            ['categoryCode' => $categoryCode],
+        );
+        if (!is_string($metadataJson) || '' === trim($metadataJson)) {
+            return null;
         }
-        $segments = array_values(array_filter(array_map(
-            static fn (string $segment): string => str_replace('_', '-', strtolower(trim($segment))),
-            $segments,
-        ), static fn (string $segment): bool => '' !== $segment));
 
-        if ([] === $segments) {
-            throw new \RuntimeException('Legacy service category path cannot be converted to a Retailing type path.');
+        $metadata = json_decode($metadataJson, true, 512, JSON_THROW_ON_ERROR);
+        $types = is_array($metadata['types'] ?? null) ? $metadata['types'] : [];
+
+        return $this->findTypePath($types, strtolower(trim($typeCode)));
+    }
+
+    /** @param array<int, mixed> $types */
+    private function findTypePath(array $types, string $typeCode, string $prefix = ''): ?string
+    {
+        foreach ($types as $type) {
+            if (!is_array($type)) {
+                continue;
+            }
+            $code = strtolower(trim((string) ($type['code'] ?? '')));
+            if ('' === $code) {
+                continue;
+            }
+            $path = '' === $prefix ? $code : $prefix.'/'.$code;
+            if ($code === $typeCode) {
+                return $path;
+            }
+            $children = is_array($type['types'] ?? null) ? $type['types'] : [];
+            $nested = $this->findTypePath($children, $typeCode, $path);
+            if (null !== $nested) {
+                return $nested;
+            }
         }
 
-        return implode('/', $segments);
+        return null;
     }
 
     /** @return array<string, mixed> */
