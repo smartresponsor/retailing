@@ -17,6 +17,8 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Table(name: 'retail_listing')]
 #[ORM\Index(name: 'idx_retail_owner_scope_kind', columns: ['owner_type', 'owner_id', 'kind'])]
 #[ORM\Index(name: 'idx_retail_category_kind', columns: ['category_id', 'kind'])]
+#[ORM\Index(name: 'idx_retail_catalog_category_kind', columns: ['catalog_code', 'category_id', 'kind'])]
+#[ORM\Index(name: 'idx_retail_publication_window', columns: ['publication_starts_at', 'publication_ends_at'])]
 /**
  * Persists a customer request or vendor offering together with commercial and fulfillment profiles.
  */
@@ -407,11 +409,20 @@ final class RetailEntity implements ObjectAuditedInterface, ObjectCodedInterface
         if (!array_key_exists($key, $pricingProfile) || null === $pricingProfile[$key] || '' === $pricingProfile[$key]) {
             return null;
         }
-        if (!is_numeric($pricingProfile[$key]) || (int) $pricingProfile[$key] < 0) {
-            throw new \DomainException(sprintf('Accepted retail response %s must be non-negative.', $key));
+        $value = $pricingProfile[$key];
+        if (is_int($value) && $value >= 0) {
+            return $value;
+        }
+        if (is_string($value) && preg_match('/\A[0-9]+\z/', trim($value))) {
+            $digits = ltrim(trim($value), '0');
+            $digits = '' === $digits ? '0' : $digits;
+            $amount = filter_var($digits, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]]);
+            if (false !== $amount) {
+                return $amount;
+            }
         }
 
-        return (int) $pricingProfile[$key];
+        throw new \DomainException(sprintf('Accepted retail response %s must be a non-negative integer in minor units.', $key));
     }
 
     private function projectAcceptedResponse(RetailResponseEntity $response, ?RetailEntity $service): void

@@ -8,6 +8,7 @@
     "cataloging/catalog": "dev-master",
     "collectioning/collection": "dev-master",
     "cruding/crud": "dev-master",
+    "failing/failure": "dev-master",
     "tabling/table": "dev-master",
     "easycorp/easyadmin-bundle": "^5.0",
     "doctrine/doctrine-bundle": "^3.2",
@@ -144,6 +145,16 @@
     },
     {
       "type": "path",
+      "url": "../Failing",
+      "options": {
+        "symlink": true,
+        "versions": {
+          "failing/failure": "dev-master"
+        }
+      }
+    },
+    {
+      "type": "path",
       "url": "../Gating",
       "options": {
         "symlink": true,
@@ -151,16 +162,6 @@
           "gating/gate": "dev-master"
         }
       }
-    },
-    {
-      "type": "path",
-      "options": {
-        "versions": {
-          "failing/failure": "dev-master"
-        },
-        "symlink": true
-      },
-      "url": "../Failing"
     }
   ],
   "minimum-stability": "dev",
