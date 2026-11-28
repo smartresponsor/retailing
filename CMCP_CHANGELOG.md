@@ -1,5 +1,14 @@
 # CMCP_CHANGELOG
 
+## Windows canonical closure — 2026-11-28
+
+- Reviewed and integrated RC history from c6444c87674dee1b954bab72bc8a80cf7d857bbe with master f81a98e36d8adbfa6ab0737c052864d9b30b0f2e in signed merge 4c8a596dc2cf6db4684fcbd04399b1cf1fe6be68. Composer lock a6ea30b25d8c9c4716843943e77cc0ccc48ea8e0a9fd39fc4fa90e301d6bc7a2 retains 184 package identities; online audit reported zero advisories.
+- Historical RC branch 18c6db16220500a3579dc79847f27f2e11b09864: standalone kernel, console, Doctrine/security configuration, UI harness and service configuration already present; all 30 historical behavioral test method names retained in the current 51-method behavioral suite. Preserve original branch; do not restore retired generic CRUD, repository coupling or old dependency locks.
+- Historical pricing branch 20c8f62286edaae60633e0bd3b302d7c9f391f55 is published. The August type-path hard-cut was superseded by the September return to catalog/category identity, explicitly documented below and implemented by Version20260914224500. Preserve executed migration history; do not reintroduce type_path or the older classification model. Host consumers still use catalog/category identity; empty legacy typePath fields require separate API compatibility review, not a schema reversal.
+- Retain the current commercial acceptance lifecycle and range/estimate semantics. Signed commit 7c0976afd3076521e030204a914649b42609b862 hardens integer minor-unit validation without changing the lifecycle; 57 unit tests / 303 assertions passed on the exact standalone contour.
+- Historical security branch 52b920151f304a5e00bd965d0cfd89e22f16149a recovered as a read-only reusable workflow invocation pinned to inspected Console MCP canonical commit d1ec67af880013d4789047a5aba2bab37117e7a5 rather than mutable master. CI result remains pending; the shared workflow's own dependency hardening is a separate owner concern.
+- Console MCP linked-worktree merge marker defect tracked in smartresponsor/console-mcp#343. No production deployment, database mutation or global trust changes. Host integration and full closure remain pending.
+
 ## Retailing host PostgreSQL continuation — 2026-09-28
 
 - Canonical PostgreSQL credentials are Host-owned at `D:\\PhpstormProjects\\www\\App`. Console MCP resolved them without exposing the secret and confirmed PostgreSQL 16.4 database `app`.
