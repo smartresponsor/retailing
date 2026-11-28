@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "305de0e6d16bb8aa32deb64657e7006e",
+    "content-hash": "2f8093901bacc0fa4264151b08ef8dad",
     "packages": [
         {
             "name": "administering/administration",
@@ -15801,6 +15801,7 @@
         "cataloging/catalog": 20,
         "collectioning/collection": 20,
         "cruding/crud": 20,
+        "failing/failure": 20,
         "gating/gate": 20,
         "interfacing/interface": 20,
         "locating/location": 20,
