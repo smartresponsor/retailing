@@ -639,6 +639,10 @@ final class RetailingBehaviorTest extends TestCase
             fn() => $normalizer->normalize('goods', ['model' => 'hourly', 'amountMinor' => 1]),
             fn() => $normalizer->normalize('goods', ['model' => 'fixed', 'currency' => 'US', 'amountMinor' => 1]),
             fn() => $normalizer->normalize('goods', ['model' => 'fixed', 'amountMinor' => -1]),
+            fn() => $normalizer->normalize('goods', ['model' => 'fixed', 'amountMinor' => -0.5]),
+            fn() => $normalizer->normalize('goods', ['model' => 'fixed', 'amountMinor' => '12.5']),
+            fn() => $normalizer->normalize('goods', ['model' => 'fixed', 'amountMinor' => '1e3']),
+            fn() => $normalizer->normalize('goods', ['model' => 'fixed', 'amountMinor' => (string) PHP_INT_MAX . '0']),
             fn() => $normalizer->normalize('task', ['model' => 'range', 'amountMinor' => 2, 'maximumAmountMinor' => 1]),
             fn() => $normalizer->normalize('service', ['model' => 'fixed']),
         ] as $operation) {
@@ -828,6 +832,10 @@ final class RetailingBehaviorTest extends TestCase
             ['model' => 'estimate', 'minimumAmountMinor' => 200, 'maximumAmountMinor' => 100, 'currency' => 'USD'],
             ['model' => 'hourly', 'currency' => 'USD'],
             ['model' => 'fixed', 'amountMinor' => -1, 'currency' => 'USD'],
+            ['model' => 'fixed', 'amountMinor' => -0.5, 'currency' => 'USD'],
+            ['model' => 'fixed', 'amountMinor' => '12.5', 'currency' => 'USD'],
+            ['model' => 'fixed', 'amountMinor' => '1e3', 'currency' => 'USD'],
+            ['model' => 'fixed', 'amountMinor' => (string) PHP_INT_MAX . '0', 'currency' => 'USD'],
             ['model' => 'unsupported', 'amountMinor' => 100, 'currency' => 'USD'],
         ] as $index => $profile) {
             $task = $this->completeListing(RetailKind::Task, 'access', 'customer-' . $index);

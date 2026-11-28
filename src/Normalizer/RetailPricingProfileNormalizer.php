@@ -57,13 +57,21 @@ final class RetailPricingProfileNormalizer
 
     private function nullableNonNegativeInt(mixed $value, string $label): ?int
     {
-        if (null === $value || '' === trim((string) $value)) {
+        if (null === $value || (is_string($value) && '' === trim($value))) {
             return null;
         }
-        if (!is_numeric($value) || (int) $value < 0) {
-            throw new \InvalidArgumentException($label . ' must be a non-negative integer amount in minor units.');
+        if (is_int($value) && $value >= 0) {
+            return $value;
+        }
+        if (is_string($value) && preg_match('/\A[0-9]+\z/', trim($value))) {
+            $digits = ltrim(trim($value), '0');
+            $digits = '' === $digits ? '0' : $digits;
+            $amount = filter_var($digits, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]]);
+            if (false !== $amount) {
+                return $amount;
+            }
         }
 
-        return (int) $value;
+        throw new \InvalidArgumentException($label . ' must be a non-negative integer amount in minor units.');
     }
 }
