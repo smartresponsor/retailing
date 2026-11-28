@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9d26faf20532e2722535682d7f778448",
+    "content-hash": "305de0e6d16bb8aa32deb64657e7006e",
     "packages": [
         {
             "name": "administering/administration",
@@ -12,7 +12,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Administering",
-                "reference": "fd31ad657fe98de4675da8b0c0f5560c6589e32d"
+                "reference": "da970a83cceebe5c37474e3fe9d97631947af265"
             },
             "require": {
                 "collectioning/collection": "dev-master",
@@ -25,6 +25,7 @@
                 "ext-iconv": "*",
                 "ext-json": "*",
                 "ext-pdo": "*",
+                "failing/failure": "dev-master",
                 "interfacing/interface": "dev-master",
                 "objecting/object": "dev-master",
                 "php": "^8.4",
@@ -317,10 +318,10 @@
                     "@php tools/inspection/administering-accessing-contract-cleanup-guard.php"
                 ],
                 "gate": [
-                    "@php vendor/bin/gating check --target=."
+                    "@php vendor/bin/gating check --target=. --profile=vendor/gating/gate/.gating/profile/component/administering.yaml --rule-set=vendor/gating/gate/.gating/profile/rule-set/administering.yaml --policy-root=vendor/gating/gate/.gating"
                 ],
                 "gate:report": [
-                    "@php vendor/bin/gating check --target=. --json --report-file=var/gating-report.json"
+                    "@php vendor/bin/gating check --target=. --profile=vendor/gating/gate/.gating/profile/component/administering.yaml --rule-set=vendor/gating/gate/.gating/profile/rule-set/administering.yaml --policy-root=vendor/gating/gate/.gating --json --report-file=var/gating-report.json"
                 ]
             },
             "license": [
@@ -1586,11 +1587,11 @@
         },
         {
             "name": "cataloging/catalog",
-            "version": "dev-feature/cataloging-post-merge-20260921-v2",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "../Cataloging",
-                "reference": "7b237f9033a722be90e1c94981a6290008cb4ad8"
+                "reference": "3ad4d7c0b3fff379b13f18acec71fa893fcaf6bf"
             },
             "require": {
                 "administering/administration": "dev-master",
@@ -1870,7 +1871,7 @@
                 }
             ],
             "description": "Cataloging processing app",
-            "time": "2026-09-25T01:14:18+00:00"
+            "time": "2026-11-28T17:45:27+00:00"
         },
         {
             "name": "collectioning/collection",
@@ -1878,7 +1879,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Collectioning",
-                "reference": "82194f4f9f67bb53a2536c5a15e1d924f0ec8991"
+                "reference": "275d0bb4e27114bb9123c3d136248dbbfaac931a"
             },
             "require": {
                 "doctrine/doctrine-bundle": "^3.2",
@@ -1895,7 +1896,9 @@
                 "friendsofphp/php-cs-fixer": "^3.95",
                 "gating/gate": "dev-master",
                 "phpstan/phpstan": "^2.2",
-                "phpunit/phpunit": "^13.3"
+                "phpunit/phpunit": "^13.3",
+                "symfony/panther": "^2.4",
+                "symfony/test-pack": "^1.2"
             },
             "type": "symfony-bundle",
             "extra": {
@@ -1933,10 +1936,21 @@
                 "gate": [
                     "@php vendor/bin/gating check --target=."
                 ],
+                "scan": [
+                    "@php vendor/bin/gating scan --target=."
+                ],
+                "quality:ui": [
+                    "npm test"
+                ],
+                "test:behavioral-coverage": [
+                    "@php tool/behavioral-coverage.php"
+                ],
                 "quality": [
                     "@cs:check",
                     "@phpstan",
                     "@test",
+                    "@quality:ui",
+                    "@test:behavioral-coverage",
                     "@gate"
                 ]
             },
@@ -2032,12 +2046,13 @@
             "dist": {
                 "type": "path",
                 "url": "../Cruding",
-                "reference": "1a9131ce3075fb939c73d4654f26302111ac8df8"
+                "reference": "f5145aef98f9a0cb37b14bb7a2f05587f86fc1ee"
             },
             "require": {
                 "collectioning/collection": "dev-master",
                 "doctrine/doctrine-bundle": "^3.2",
                 "doctrine/orm": "^3.0",
+                "failing/failure": "dev-master",
                 "php": "^8.4",
                 "symfony/config": "^8.1",
                 "symfony/dependency-injection": "^8.1",
@@ -2084,6 +2099,9 @@
                 "test:coverage": [
                     "@php -r \"if (!is_dir('var/coverage')) { mkdir('var/coverage', 0777, true); }\"",
                     "@php -d xdebug.mode=coverage vendor/bin/phpunit --path-coverage --coverage-text=var/coverage/summary.txt"
+                ],
+                "validate:prod": [
+                    "composer validate --strict --no-check-all composer.prod.json"
                 ],
                 "cs:check": [
                     "@php vendor/bin/php-cs-fixer fix --dry-run --diff"
@@ -2155,9 +2173,10 @@
             "source": {
                 "type": "git",
                 "url": "../Currencing",
-                "reference": "758109fa3bce0e0d20a6b3e3cd3cc011c1557162"
+                "reference": "e4db8025bb2bfc701babe783c41e43397b866e3f"
             },
             "require": {
+                "collectioning/collection": "dev-master",
                 "cruding/crud": "dev-master",
                 "doctrine/dbal": "^4.4",
                 "doctrine/doctrine-bundle": "^3.2",
@@ -2182,6 +2201,7 @@
                 "symfony/validator": "^8.1",
                 "symfony/var-exporter": "^8.1",
                 "symfony/yaml": "^8.1",
+                "tabling/table": "dev-master",
                 "twig/extra-bundle": "^3.21",
                 "twig/twig": "^3.21",
                 "viewing/view": "dev-master"
@@ -2190,8 +2210,12 @@
                 "doctrine/doctrine-fixtures-bundle": "^4.0",
                 "friendsofphp/php-cs-fixer": "^3.94",
                 "phpstan/phpstan": "^2.1",
-                "phpunit/phpunit": "^11.5 || ^12.0"
+                "phpunit/phpunit": "^11.5 || ^12.0",
+                "symfony/browser-kit": "^8.1",
+                "symfony/css-selector": "^8.1",
+                "symfony/panther": "^2.4"
             },
+            "default-branch": true,
             "type": "symfony-bundle",
             "extra": {
                 "symfony": {
@@ -2234,9 +2258,16 @@
                 "test": [
                     "phpunit"
                 ],
+                "test:coverage": [
+                    "@php -r \"if (!is_dir('var/coverage')) { mkdir('var/coverage', 0777, true); }\"",
+                    "@php -d xdebug.mode=coverage vendor/bin/phpunit --path-coverage --coverage-text=var/coverage/summary.txt"
+                ],
                 "schema:parity": [
                     "php tools/currencing-schema-migration-mirror-check.php",
                     "php bin/console doctrine:schema:validate --skip-sync"
+                ],
+                "schema:diff": [
+                    "php bin/console doctrine:schema:update --dump-sql"
                 ],
                 "currencing:gates": [
                     "php tools/currencing-structure-check.php",
@@ -2256,7 +2287,7 @@
                 "proprietary"
             ],
             "description": "Currencing process app",
-            "time": "2026-09-11T01:00:06+00:00"
+            "time": "2026-09-14T14:49:32+00:00"
         },
         {
             "name": "doctrine/collections",
@@ -3468,16 +3499,16 @@
         },
         {
             "name": "easycorp/easyadmin-bundle",
-            "version": "v5.6.0",
+            "version": "v5.10.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/EasyCorp/EasyAdminBundle.git",
-                "reference": "e02a2b6b38630e53b40a6342b6efbe34b8dda3e3"
+                "reference": "b34737840ab175ae8e903475d10471bd97537637"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/EasyCorp/EasyAdminBundle/zipball/e02a2b6b38630e53b40a6342b6efbe34b8dda3e3",
-                "reference": "e02a2b6b38630e53b40a6342b6efbe34b8dda3e3",
+                "url": "https://api.github.com/repos/EasyCorp/EasyAdminBundle/zipball/b34737840ab175ae8e903475d10471bd97537637",
+                "reference": "b34737840ab175ae8e903475d10471bd97537637",
                 "shasum": ""
             },
             "require": {
@@ -3512,8 +3543,8 @@
                 "twig/twig": "^3.23"
             },
             "require-dev": {
+                "brianium/paratest": "^7.6.1",
                 "dama/doctrine-test-bundle": "^8.2",
-                "doctrine/doctrine-fixtures-bundle": "^3.4|3.5.x-dev|^4.0",
                 "league/flysystem": "^3.10",
                 "moneyphp/money": "^4.8",
                 "phpstan/extension-installer": "^1.4",
@@ -3521,17 +3552,17 @@
                 "phpstan/phpstan-phpunit": "^2.0",
                 "phpstan/phpstan-strict-rules": "^2.0",
                 "phpstan/phpstan-symfony": "^2.0",
+                "phpunit/phpunit": "^11.5.24",
                 "psr/log": "^1.0|^2.0|^3.0",
                 "symfony/browser-kit": "^6.4.32|^7.0|^8.0",
                 "symfony/css-selector": "^6.4.24|^7.0|^8.0",
                 "symfony/debug-bundle": "^6.4.27|^7.0|^8.0",
                 "symfony/dom-crawler": "^6.4.32|^7.0|^8.0",
                 "symfony/expression-language": "^6.4.32|^7.0|^8.0",
-                "symfony/phpunit-bridge": "^6.4.26|^7.0|^8.0",
                 "symfony/process": "^6.4.33|^7.0|^8.0",
                 "symfony/web-link": "^6.4.32|^7.0|^8.0",
-                "vincentlanglet/twig-cs-fixer": "^3.10",
-                "zenstruck/foundry": "^2.3"
+                "vincentlanglet/twig-cs-fixer": "^4.1",
+                "zenstruck/foundry": "^2.11"
             },
             "type": "symfony-bundle",
             "extra": {
@@ -3566,7 +3597,7 @@
             ],
             "support": {
                 "issues": "https://github.com/EasyCorp/EasyAdminBundle/issues",
-                "source": "https://github.com/EasyCorp/EasyAdminBundle/tree/v5.6.0"
+                "source": "https://github.com/EasyCorp/EasyAdminBundle/tree/v5.10.4"
             },
             "funding": [
                 {
@@ -3574,7 +3605,91 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-09-17T19:03:00+00:00"
+            "time": "2026-11-25T08:06:35+00:00"
+        },
+        {
+            "name": "failing/failure",
+            "version": "dev-master",
+            "dist": {
+                "type": "path",
+                "url": "../Failing",
+                "reference": "64923640c4f277e57458b4b1b5dfde9ea93a2b8d"
+            },
+            "require": {
+                "php": "^8.4",
+                "symfony/config": "^8.1",
+                "symfony/dependency-injection": "^8.1",
+                "symfony/event-dispatcher": "^8.1",
+                "symfony/framework-bundle": "^8.1",
+                "symfony/http-foundation": "^8.1",
+                "symfony/http-kernel": "^8.1"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^3.95",
+                "gating/gate": "dev-master",
+                "phpstan/phpstan": "^2.0",
+                "phpunit/phpunit": "^12.0"
+            },
+            "type": "symfony-bundle",
+            "autoload": {
+                "psr-4": {
+                    "App\\Failing\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "App\\Failing\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "guard:architecture": [
+                    "@php tools/guard/failing-anti-wheel-guard.php"
+                ],
+                "validate:prod": [
+                    "composer validate --strict --no-check-all composer.prod.json"
+                ],
+                "cs:check": [
+                    "@php vendor/bin/php-cs-fixer fix --dry-run --diff"
+                ],
+                "cs:fix": [
+                    "@php vendor/bin/php-cs-fixer fix"
+                ],
+                "test": [
+                    "phpunit"
+                ],
+                "test:coverage": [
+                    "@php -r \"if (!is_dir('var/coverage')) { mkdir('var/coverage', 0777, true); }\"",
+                    "@php -d xdebug.mode=coverage vendor/bin/phpunit --path-coverage --coverage-text=var/coverage/summary.txt"
+                ],
+                "phpstan": [
+                    "@php vendor/bin/phpstan analyse src tests --level=max"
+                ],
+                "gate": [
+                    "@php vendor/bin/gating check --target=."
+                ],
+                "quality": [
+                    "@cs:check",
+                    "@phpstan",
+                    "@test",
+                    "@gate"
+                ],
+                "check:failing": [
+                    "@validate:prod",
+                    "@guard:architecture",
+                    "@cs:check",
+                    "@phpstan",
+                    "@test",
+                    "@gate"
+                ]
+            },
+            "license": [
+                "PolyForm-Noncommercial-1.0.0"
+            ],
+            "description": "Consumer-agnostic failure contract, runtime inventory, and RFC 9457 integration for Symfony applications.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
         },
         {
             "name": "interfacing/interface",
@@ -3582,7 +3697,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Interfacing",
-                "reference": "0f3353dc5a4d06bd2c2b04fa46b918e8e42f4c84"
+                "reference": "aeb11b0f5bd32808237be59df831092c116c4697"
             },
             "require": {
                 "collectioning/collection": "dev-master",
@@ -3736,7 +3851,7 @@
             "source": {
                 "type": "git",
                 "url": "../Locating",
-                "reference": "e106ad9f1d7a3b21eaa6c8dbd1cd06ab58191b47"
+                "reference": "c5d5c98e8cf8d2d0b2df22922f3507d9dfdad4ea"
             },
             "require": {
                 "collectioning/collection": "dev-master",
@@ -3847,7 +3962,7 @@
                     "php -l src/ServiceInterface/Observability/Location/LocationStatusReportServiceInterface.php",
                     "php -l .gate/check/location-service-provider-location-path-canon.php",
                     "php -l tools/canon/location-service-provider-location-path-audit.php",
-                    "php -l src/Service/Provider/Location/AddressReverseResultNormalizer.php",
+                    "php -l src/Normalizer/Provider/Location/AddressReverseResultNormalizer.php",
                     "php -l src/Service/Provider/Location/AddressSuggestionRanker.php",
                     "php -l src/Provider/Location/OrderedAddressReverseProvider.php",
                     "php -l src/Provider/Location/OrderedAddressSuggestionProvider.php",
@@ -3856,19 +3971,19 @@
                     "php -l src/Service/Provider/Location/StaticAddressReverseSourceOrder.php",
                     "php -l src/Service/Provider/Location/StaticAddressSuggestionSourceOrder.php",
                     "php -l src/ProviderInterface/Location/AddressReverseProviderInterface.php",
-                    "php -l src/ServiceInterface/Provider/Location/AddressReverseResultNormalizerInterface.php",
-                    "php -l src/ServiceInterface/Provider/Location/AddressReverseSourceCostPolicyInterface.php",
-                    "php -l src/ServiceInterface/Provider/Location/AddressReverseSourceHealthPolicyInterface.php",
+                    "php -l src/NormalizerInterface/Provider/Location/AddressReverseResultNormalizerInterface.php",
+                    "php -l src/PolicyInterface/Provider/Location/AddressReverseSourceCostPolicyInterface.php",
+                    "php -l src/PolicyInterface/Provider/Location/AddressReverseSourceHealthPolicyInterface.php",
                     "php -l src/ServiceInterface/Provider/Location/AddressReverseSourceInterface.php",
                     "php -l src/ServiceInterface/Provider/Location/AddressReverseSourceOrderInterface.php",
-                    "php -l src/ServiceInterface/Provider/Location/AddressReverseSourceQuotaPolicyInterface.php",
+                    "php -l src/PolicyInterface/Provider/Location/AddressReverseSourceQuotaPolicyInterface.php",
                     "php -l src/ProviderInterface/Location/AddressSuggestionProviderInterface.php",
                     "php -l src/ServiceInterface/Provider/Location/AddressSuggestionRankerInterface.php",
-                    "php -l src/ServiceInterface/Provider/Location/AddressSuggestionSourceCostPolicyInterface.php",
-                    "php -l src/ServiceInterface/Provider/Location/AddressSuggestionSourceHealthPolicyInterface.php",
+                    "php -l src/PolicyInterface/Provider/Location/AddressSuggestionSourceCostPolicyInterface.php",
+                    "php -l src/PolicyInterface/Provider/Location/AddressSuggestionSourceHealthPolicyInterface.php",
                     "php -l src/ServiceInterface/Provider/Location/AddressSuggestionSourceInterface.php",
                     "php -l src/ServiceInterface/Provider/Location/AddressSuggestionSourceOrderInterface.php",
-                    "php -l src/ServiceInterface/Provider/Location/AddressSuggestionSourceQuotaPolicyInterface.php",
+                    "php -l src/PolicyInterface/Provider/Location/AddressSuggestionSourceQuotaPolicyInterface.php",
                     "php -l src/ServiceInterface/Provider/Location/ProviderCostSignalReaderInterface.php",
                     "php -l src/ServiceInterface/Provider/Location/ProviderHealthSignalReaderInterface.php",
                     "php -l src/ServiceInterface/Provider/Location/ProviderQuotaSignalReaderInterface.php",
@@ -4076,7 +4191,7 @@
                 "PolyForm-Noncommercial-1.0.0"
             ],
             "description": "Location Symfony-oriented application for normalization, validation, and geocoding workflows.",
-            "time": "2026-09-24T00:46:57+00:00"
+            "time": "2026-09-25T14:47:59+00:00"
         },
         {
             "name": "monolog/monolog",
@@ -4189,13 +4304,14 @@
             "source": {
                 "type": "git",
                 "url": "../Navigating",
-                "reference": "1f61a0aed58b499e72c9926b9dd9b29eaf42b311"
+                "reference": "1f4ce7df60ebb50b017d7d10f132f93fcdb9b126"
             },
             "require": {
                 "collectioning/collection": "dev-master",
                 "cruding/crud": "dev-master",
                 "doctrine/dbal": "^4.0",
                 "doctrine/doctrine-bundle": "^3.2",
+                "doctrine/doctrine-migrations-bundle": "^3.4 || ^4.0",
                 "doctrine/orm": "^3.3",
                 "easycorp/easyadmin-bundle": "^5.0",
                 "interfacing/interface": "dev-master",
@@ -4221,6 +4337,7 @@
             "require-dev": {
                 "doctrine/doctrine-fixtures-bundle": "^4.3",
                 "friendsofphp/php-cs-fixer": "^3.95",
+                "gating/gate": "dev-master",
                 "phpstan/phpstan": "^2.0",
                 "phpstan/phpstan-doctrine": "^2.0",
                 "phpunit/phpunit": "^12.0",
@@ -4320,20 +4437,32 @@
                     "@navigation:legacy:plan",
                     "@qa"
                 ],
-                "navigation:acceptance:verify": [
+                "schema:parity": [
                     "@php bin/console doctrine:schema:validate",
+                    "@php bin/console doctrine:migrations:up-to-date --no-interaction"
+                ],
+                "navigation:acceptance:verify": [
+                    "@schema:parity",
                     "@php bin/console navigation:manifest:verify",
                     "@qa"
                 ],
                 "qa": [
                     "@qa:all"
+                ],
+                "gate": [
+                    "@php vendor/bin/gating check --target=."
+                ],
+                "quality": [
+                    "@cs:check",
+                    "@phpstan",
+                    "@gate"
                 ]
             },
             "license": [
-                "proprietary"
+                "PolyForm-Noncommercial-1.0.0"
             ],
             "description": "Navigating process app",
-            "time": "2026-09-22T20:05:40+00:00"
+            "time": "2026-10-12T04:22:58+00:00"
         },
         {
             "name": "nelmio/api-doc-bundle",
@@ -4520,7 +4649,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Objecting",
-                "reference": "69274db3dc29d3d1d67db4f59ec1c0afa328d530"
+                "reference": "e318b6be0a7acebb1bb6d7499ae076752cc0b76f"
             },
             "require": {
                 "doctrine/orm": "^3.3",
@@ -4952,7 +5081,7 @@
             "source": {
                 "type": "git",
                 "url": "../Pricing",
-                "reference": "c3c5448f96811b6c20696a34752f80aac397ce3f"
+                "reference": "c08f2f9bf65bccbf066a4ce538ed7ff2c52f0d12"
             },
             "require": {
                 "collectioning/collection": "dev-master",
@@ -4963,6 +5092,7 @@
                 "doctrine/doctrine-migrations-bundle": "^4.0",
                 "doctrine/orm": "^3.3",
                 "easycorp/easyadmin-bundle": "^5.5",
+                "failing/failure": "dev-master",
                 "interfacing/interface": "dev-master",
                 "objecting/object": "dev-master",
                 "php": "^8.4",
@@ -5029,7 +5159,10 @@
                     "@php bin/console doctrine:migrations:up-to-date --env=test --no-interaction"
                 ],
                 "gate": [
-                    "@php vendor/bin/gating check --target=."
+                    "@php vendor/bin/gating check --target=. --profile=config/price_gating_profile.yaml --policy-root=vendor/gating/gate/.gating --severity-config=vendor/gating/gate/.gating/config/severity.yaml"
+                ],
+                "gate:strict": [
+                    "@php vendor/bin/gating check --target=. --profile=config/price_gating_profile.yaml --policy-root=vendor/gating/gate/.gating --severity-config=vendor/gating/gate/.gating/config/severity.yaml --rule-set=vendor/gating/gate/.gating/profile/rule-set/strict.yaml"
                 ],
                 "quality": [
                     "@test",
@@ -5041,10 +5174,10 @@
                 ]
             },
             "license": [
-                "proprietary"
+                "PolyForm-Noncommercial-1.0.0"
             ],
-            "description": "SmartResponsor Pricing component for reusable price definitions and deterministic price selection.",
-            "time": "2026-09-22T20:13:20+00:00"
+            "description": "Pricing component for reusable price definitions and deterministic price selection.",
+            "time": "2026-10-03T23:43:22+00:00"
         },
         {
             "name": "psr/cache",
@@ -5420,14 +5553,16 @@
             "source": {
                 "type": "git",
                 "url": "../Stocking",
-                "reference": "42c33e9b660fd9a628735a3bfc10a5e9dab33006"
+                "reference": "18e490c8898ab22970484ef778a8e658b856df65"
             },
             "require": {
                 "collectioning/collection": "dev-master",
                 "cruding/crud": "dev-master",
                 "doctrine/doctrine-bundle": "^3.3",
+                "doctrine/doctrine-migrations-bundle": "^4.0",
                 "doctrine/orm": "^3.7",
                 "easycorp/easyadmin-bundle": "^5.5",
+                "failing/failure": "dev-master",
                 "interfacing/interface": "dev-master",
                 "objecting/object": "dev-master",
                 "php": "^8.4",
@@ -5438,11 +5573,12 @@
                 "viewing/view": "dev-master"
             },
             "require-dev": {
-                "doctrine/doctrine-migrations-bundle": "^4.0",
                 "friendsofphp/php-cs-fixer": "^3.95",
                 "gating/gate": "dev-master",
                 "phpstan/phpstan": "^2.2",
-                "phpunit/phpunit": "^13.3"
+                "phpunit/phpunit": "^13.3",
+                "symfony/panther": "^2.4",
+                "symfony/test-pack": "^1.2"
             },
             "default-branch": true,
             "type": "symfony-bundle",
@@ -5466,6 +5602,12 @@
                 "test": [
                     "phpunit"
                 ],
+                "test:ui": [
+                    "npm test"
+                ],
+                "validate:prod": [
+                    "composer validate --strict --no-check-all composer.prod.json"
+                ],
                 "test:coverage": [
                     "@php -r \"if (!is_dir('var/coverage')) { mkdir('var/coverage', 0777, true); }\"",
                     "@php -d xdebug.mode=coverage vendor/bin/phpunit --branch-coverage --coverage-text=var/coverage/summary.txt"
@@ -5485,6 +5627,12 @@
                 "db:migrations:status": [
                     "php bin/console doctrine:migrations:status --env=test"
                 ],
+                "db:schema:parity": [
+                    "@php -r \"@unlink('var/cache/dev/stocking.db');\"",
+                    "@php bin/console doctrine:migrations:migrate --no-interaction --env=test",
+                    "@php bin/console doctrine:schema:validate --env=test",
+                    "@php bin/console doctrine:migrations:up-to-date --env=test"
+                ],
                 "cs:check": [
                     "php-cs-fixer fix --dry-run --diff --verbose"
                 ],
@@ -5492,14 +5640,16 @@
                     "php-cs-fixer fix --verbose"
                 ],
                 "gate": [
-                    "@php vendor/bin/gating check --target=. --profile=config/gating/profile.yaml --policy-root=vendor/gating/gate/.gating --severity-config=vendor/gating/gate/.gating/config/severity.yaml"
+                    "@php vendor/bin/gating check --target=. --profile=config/gating/stock_profile.yaml --policy-root=vendor/gating/gate/.gating --severity-config=vendor/gating/gate/.gating/config/severity.yaml"
                 ],
                 "quality": [
+                    "@validate:prod",
                     "@test:coverage",
+                    "@test:ui",
                     "@phpstan",
                     "@lint:yaml",
                     "@lint:container",
-                    "@db:schema:validate",
+                    "@db:schema:parity",
                     "@db:migrations:status",
                     "@cs:check",
                     "@gate"
@@ -5508,8 +5658,8 @@
             "license": [
                 "proprietary"
             ],
-            "description": "SmartResponsor Stocking component: owns inventory availability, stock levels, reservations, incoming quantities, adjustments, and movements across stock locations.",
-            "time": "2026-09-22T20:13:27+00:00"
+            "description": "Stocking component for the multi-domain SaaS platform: owns inventory availability, stock levels, reservations, incoming quantities, adjustments, and movements across stock locations.",
+            "time": "2026-09-30T21:28:15+00:00"
         },
         {
             "name": "symfony/asset",
@@ -5920,16 +6070,16 @@
         },
         {
             "name": "symfony/config",
-            "version": "v8.1.5",
+            "version": "v8.1.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/config.git",
-                "reference": "ec711a6c14ae287d9618fbd2c9de4e223a1a4b02"
+                "reference": "7b7f07b1ec6da7d7cada3ed73fa302a8e791ecf0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/config/zipball/ec711a6c14ae287d9618fbd2c9de4e223a1a4b02",
-                "reference": "ec711a6c14ae287d9618fbd2c9de4e223a1a4b02",
+                "url": "https://api.github.com/repos/symfony/config/zipball/7b7f07b1ec6da7d7cada3ed73fa302a8e791ecf0",
+                "reference": "7b7f07b1ec6da7d7cada3ed73fa302a8e791ecf0",
                 "shasum": ""
             },
             "require": {
@@ -5974,7 +6124,7 @@
             "description": "Helps you find, load, combine, autofill and validate configuration values of any kind",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/config/tree/v8.1.5"
+                "source": "https://github.com/symfony/config/tree/v8.1.12"
             },
             "funding": [
                 {
@@ -5994,7 +6144,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-08-20T09:59:12+00:00"
+            "time": "2026-11-09T20:09:12+00:00"
         },
         {
             "name": "symfony/console",
@@ -6098,16 +6248,16 @@
         },
         {
             "name": "symfony/dependency-injection",
-            "version": "v8.1.7",
+            "version": "v8.1.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/dependency-injection.git",
-                "reference": "3fd96e4b54e2372c4ce019cee9d5026add6e7f38"
+                "reference": "a82fe1e5123f92c0708e4bc7d2055865e534c964"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/dependency-injection/zipball/3fd96e4b54e2372c4ce019cee9d5026add6e7f38",
-                "reference": "3fd96e4b54e2372c4ce019cee9d5026add6e7f38",
+                "url": "https://api.github.com/repos/symfony/dependency-injection/zipball/a82fe1e5123f92c0708e4bc7d2055865e534c964",
+                "reference": "a82fe1e5123f92c0708e4bc7d2055865e534c964",
                 "shasum": ""
             },
             "require": {
@@ -6118,7 +6268,8 @@
                 "symfony/var-exporter": "^8.1"
             },
             "conflict": {
-                "ext-psr": "<1.1|>=2"
+                "ext-psr": "<1.1|>=2",
+                "symfony/http-kernel": "<8.1.12"
             },
             "provide": {
                 "psr/container-implementation": "1.1|2.0",
@@ -6155,7 +6306,7 @@
             "description": "Allows you to standardize and centralize the way objects are constructed in your application",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/dependency-injection/tree/v8.1.7"
+                "source": "https://github.com/symfony/dependency-injection/tree/v8.1.13"
             },
             "funding": [
                 {
@@ -6175,7 +6326,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-11T15:21:30+00:00"
+            "time": "2026-11-25T12:51:26+00:00"
         },
         {
             "name": "symfony/deprecation-contracts",
@@ -6250,16 +6401,16 @@
         },
         {
             "name": "symfony/doctrine-bridge",
-            "version": "v8.1.7",
+            "version": "v8.1.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/doctrine-bridge.git",
-                "reference": "d2e36cf2c46fed6f58c7d2e07e8b083d78cc3e8d"
+                "reference": "00988ef7b0efd7dae2cddddb0f83daa3e7f4c1e1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/doctrine-bridge/zipball/d2e36cf2c46fed6f58c7d2e07e8b083d78cc3e8d",
-                "reference": "d2e36cf2c46fed6f58c7d2e07e8b083d78cc3e8d",
+                "url": "https://api.github.com/repos/symfony/doctrine-bridge/zipball/00988ef7b0efd7dae2cddddb0f83daa3e7f4c1e1",
+                "reference": "00988ef7b0efd7dae2cddddb0f83daa3e7f4c1e1",
                 "shasum": ""
             },
             "require": {
@@ -6331,7 +6482,7 @@
             "description": "Provides integration for Doctrine with various Symfony components",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/doctrine-bridge/tree/v8.1.7"
+                "source": "https://github.com/symfony/doctrine-bridge/tree/v8.1.12"
             },
             "funding": [
                 {
@@ -6351,7 +6502,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-08-30T18:34:12+00:00"
+            "time": "2026-11-24T18:01:43+00:00"
         },
         {
             "name": "symfony/dotenv",
@@ -6676,16 +6827,16 @@
         },
         {
             "name": "symfony/filesystem",
-            "version": "v8.1.6",
+            "version": "v8.1.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/filesystem.git",
-                "reference": "7599ebb855fede59413ddb7f15198d67bfcae7ba"
+                "reference": "5215ed1c40d7f5532dc109f53f0defd3478ac6ea"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/filesystem/zipball/7599ebb855fede59413ddb7f15198d67bfcae7ba",
-                "reference": "7599ebb855fede59413ddb7f15198d67bfcae7ba",
+                "url": "https://api.github.com/repos/symfony/filesystem/zipball/5215ed1c40d7f5532dc109f53f0defd3478ac6ea",
+                "reference": "5215ed1c40d7f5532dc109f53f0defd3478ac6ea",
                 "shasum": ""
             },
             "require": {
@@ -6723,7 +6874,7 @@
             "description": "Provides basic utilities for the filesystem",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/filesystem/tree/v8.1.6"
+                "source": "https://github.com/symfony/filesystem/tree/v8.1.13"
             },
             "funding": [
                 {
@@ -6743,7 +6894,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-08-23T10:06:25+00:00"
+            "time": "2026-11-27T13:27:33+00:00"
         },
         {
             "name": "symfony/finder",
@@ -6985,16 +7136,16 @@
         },
         {
             "name": "symfony/framework-bundle",
-            "version": "v8.1.7",
+            "version": "v8.1.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/framework-bundle.git",
-                "reference": "b5d67475e1c444bb71f879f79d01ff10ae980662"
+                "reference": "463fe04b05841bbd22af636bf968df16fd2835ec"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/framework-bundle/zipball/b5d67475e1c444bb71f879f79d01ff10ae980662",
-                "reference": "b5d67475e1c444bb71f879f79d01ff10ae980662",
+                "url": "https://api.github.com/repos/symfony/framework-bundle/zipball/463fe04b05841bbd22af636bf968df16fd2835ec",
+                "reference": "463fe04b05841bbd22af636bf968df16fd2835ec",
                 "shasum": ""
             },
             "require": {
@@ -7003,19 +7154,19 @@
                 "php": ">=8.4.1",
                 "symfony/cache": "^7.4|^8.0",
                 "symfony/config": "^7.4.4|^8.0.4",
-                "symfony/dependency-injection": "^8.1.2",
+                "symfony/dependency-injection": "^8.1.8",
                 "symfony/deprecation-contracts": "^2.5|^3",
                 "symfony/error-handler": "^7.4|^8.0",
                 "symfony/event-dispatcher": "^8.1",
                 "symfony/filesystem": "^7.4|^8.0",
                 "symfony/finder": "^7.4|^8.0",
-                "symfony/http-foundation": "^7.4|^8.0",
+                "symfony/http-foundation": "^7.4.23|^8.1.11",
                 "symfony/http-kernel": "^8.1",
                 "symfony/polyfill-mbstring": "^1.0",
                 "symfony/polyfill-php85": "^1.33",
                 "symfony/routing": "^7.4|^8.0",
                 "symfony/service-contracts": "^3.7.1",
-                "symfony/var-exporter": "^8.1"
+                "symfony/var-exporter": "^8.1.1"
             },
             "conflict": {
                 "doctrine/persistence": "<1.3",
@@ -7034,7 +7185,6 @@
                 "symfony/workflow": "<7.4"
             },
             "require-dev": {
-                "doctrine/persistence": "^1.3|^2|^3",
                 "dragonmantank/cron-expression": "^3.1",
                 "phpdocumentor/reflection-docblock": "^5.2|^6.0",
                 "phpstan/phpdoc-parser": "^1.0|^2.0",
@@ -7050,7 +7200,7 @@
                 "symfony/expression-language": "^7.4|^8.0",
                 "symfony/form": "^7.4|^8.0",
                 "symfony/html-sanitizer": "^7.4|^8.0",
-                "symfony/http-client": "^7.4|^8.0",
+                "symfony/http-client": "^7.4.23|^8.1.11",
                 "symfony/json-streamer": "^7.4|^8.0",
                 "symfony/lock": "^7.4|^8.0",
                 "symfony/mailer": "^7.4|^8.0",
@@ -7105,7 +7255,7 @@
             "description": "Provides a tight integration between Symfony components and the Symfony full-stack framework",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/framework-bundle/tree/v8.1.7"
+                "source": "https://github.com/symfony/framework-bundle/tree/v8.1.12"
             },
             "funding": [
                 {
@@ -7125,20 +7275,20 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-14T09:21:44+00:00"
+            "time": "2026-11-25T08:05:05+00:00"
         },
         {
             "name": "symfony/http-client",
-            "version": "v8.1.7",
+            "version": "v8.1.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/http-client.git",
-                "reference": "099aae7d3619bffb5e68b33dbbadf6649c6d49c5"
+                "reference": "8ca86a4c1ccc90e077706ce99fd447dcbe7a13b9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/http-client/zipball/099aae7d3619bffb5e68b33dbbadf6649c6d49c5",
-                "reference": "099aae7d3619bffb5e68b33dbbadf6649c6d49c5",
+                "url": "https://api.github.com/repos/symfony/http-client/zipball/8ca86a4c1ccc90e077706ce99fd447dcbe7a13b9",
+                "reference": "8ca86a4c1ccc90e077706ce99fd447dcbe7a13b9",
                 "shasum": ""
             },
             "require": {
@@ -7149,7 +7299,7 @@
                 "symfony/service-contracts": "^2.5|^3"
             },
             "conflict": {
-                "amphp/amp": "<3",
+                "amphp/amp": "<3.0.1",
                 "php-http/discovery": "<1.15"
             },
             "provide": {
@@ -7167,6 +7317,7 @@
                 "psr/http-client": "^1.0",
                 "symfony/cache": "^7.4|^8.0",
                 "symfony/dependency-injection": "^7.4|^8.0",
+                "symfony/http-foundation": "^7.4.23|^8.1.11",
                 "symfony/http-kernel": "^7.4|^8.0",
                 "symfony/messenger": "^7.4|^8.0",
                 "symfony/process": "^7.4|^8.0",
@@ -7202,7 +7353,7 @@
                 "http"
             ],
             "support": {
-                "source": "https://github.com/symfony/http-client/tree/v8.1.7"
+                "source": "https://github.com/symfony/http-client/tree/v8.1.13"
             },
             "funding": [
                 {
@@ -7222,7 +7373,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-08T13:39:13+00:00"
+            "time": "2026-11-27T13:27:33+00:00"
         },
         {
             "name": "symfony/http-client-contracts",
@@ -7308,16 +7459,16 @@
         },
         {
             "name": "symfony/http-foundation",
-            "version": "v8.1.7",
+            "version": "v8.1.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/http-foundation.git",
-                "reference": "d8fdc670ed510a69e3a9eb4f5eac89f5ed627e17"
+                "reference": "d747c8ca49be1b4a7bdae31edbeefdb5d398e030"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/http-foundation/zipball/d8fdc670ed510a69e3a9eb4f5eac89f5ed627e17",
-                "reference": "d8fdc670ed510a69e3a9eb4f5eac89f5ed627e17",
+                "url": "https://api.github.com/repos/symfony/http-foundation/zipball/d747c8ca49be1b4a7bdae31edbeefdb5d398e030",
+                "reference": "d747c8ca49be1b4a7bdae31edbeefdb5d398e030",
                 "shasum": ""
             },
             "require": {
@@ -7365,7 +7516,7 @@
             "description": "Defines an object-oriented layer for the HTTP specification",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/http-foundation/tree/v8.1.7"
+                "source": "https://github.com/symfony/http-foundation/tree/v8.1.13"
             },
             "funding": [
                 {
@@ -7385,20 +7536,20 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-14T17:47:24+00:00"
+            "time": "2026-11-27T14:07:58+00:00"
         },
         {
             "name": "symfony/http-kernel",
-            "version": "v8.1.7",
+            "version": "v8.1.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/http-kernel.git",
-                "reference": "ec7a3a5832c22cf880cf27d2fdc7ad2e94838e85"
+                "reference": "0a15946e4a9f4670e32f3913b181b6acff02e9c4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/http-kernel/zipball/ec7a3a5832c22cf880cf27d2fdc7ad2e94838e85",
-                "reference": "ec7a3a5832c22cf880cf27d2fdc7ad2e94838e85",
+                "url": "https://api.github.com/repos/symfony/http-kernel/zipball/0a15946e4a9f4670e32f3913b181b6acff02e9c4",
+                "reference": "0a15946e4a9f4670e32f3913b181b6acff02e9c4",
                 "shasum": ""
             },
             "require": {
@@ -7407,11 +7558,11 @@
                 "symfony/deprecation-contracts": "^2.5|^3",
                 "symfony/error-handler": "^7.4|^8.0",
                 "symfony/event-dispatcher": "^7.4|^8.0",
-                "symfony/http-foundation": "^7.4|^8.0",
+                "symfony/http-foundation": "^7.4.24|^8.1.12",
                 "symfony/polyfill-ctype": "^1.8"
             },
             "conflict": {
-                "symfony/dependency-injection": "<8.1",
+                "symfony/dependency-injection": "<8.1.12",
                 "symfony/flex": "<2.10",
                 "symfony/http-client-contracts": "<2.5",
                 "symfony/serializer": "<7.4.15|>=8.0,<8.0.15|>=8.1,<8.1.2",
@@ -7475,7 +7626,7 @@
             "description": "Provides a structured process for converting a Request into a Response",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/http-kernel/tree/v8.1.7"
+                "source": "https://github.com/symfony/http-kernel/tree/v8.1.13"
             },
             "funding": [
                 {
@@ -7495,7 +7646,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-15T07:12:52+00:00"
+            "time": "2026-11-27T14:48:33+00:00"
         },
         {
             "name": "symfony/intl",
@@ -7849,16 +8000,16 @@
         },
         {
             "name": "symfony/mime",
-            "version": "v8.1.7",
+            "version": "v8.1.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/mime.git",
-                "reference": "773ac57f20e2795bdadb65b5b1b5f4850d498283"
+                "reference": "4bf4ecda5ac1f1db2e9a0793675d2fc69d7cc864"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/mime/zipball/773ac57f20e2795bdadb65b5b1b5f4850d498283",
-                "reference": "773ac57f20e2795bdadb65b5b1b5f4850d498283",
+                "url": "https://api.github.com/repos/symfony/mime/zipball/4bf4ecda5ac1f1db2e9a0793675d2fc69d7cc864",
+                "reference": "4bf4ecda5ac1f1db2e9a0793675d2fc69d7cc864",
                 "shasum": ""
             },
             "require": {
@@ -7911,7 +8062,7 @@
                 "mime-type"
             ],
             "support": {
-                "source": "https://github.com/symfony/mime/tree/v8.1.7"
+                "source": "https://github.com/symfony/mime/tree/v8.1.12"
             },
             "funding": [
                 {
@@ -7931,7 +8082,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-04T11:02:17+00:00"
+            "time": "2026-11-24T16:43:41+00:00"
         },
         {
             "name": "symfony/monolog-bridge",
@@ -9299,16 +9450,16 @@
         },
         {
             "name": "symfony/routing",
-            "version": "v8.1.6",
+            "version": "v8.1.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/routing.git",
-                "reference": "3c188091b6b4fa2e4bc83a135caede12deb8576c"
+                "reference": "55df7515cdd7769113e46dbeba7942c1ccab8590"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/routing/zipball/3c188091b6b4fa2e4bc83a135caede12deb8576c",
-                "reference": "3c188091b6b4fa2e4bc83a135caede12deb8576c",
+                "url": "https://api.github.com/repos/symfony/routing/zipball/55df7515cdd7769113e46dbeba7942c1ccab8590",
+                "reference": "55df7515cdd7769113e46dbeba7942c1ccab8590",
                 "shasum": ""
             },
             "require": {
@@ -9355,7 +9506,7 @@
                 "url"
             ],
             "support": {
-                "source": "https://github.com/symfony/routing/tree/v8.1.6"
+                "source": "https://github.com/symfony/routing/tree/v8.1.12"
             },
             "funding": [
                 {
@@ -9375,7 +9526,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-08-17T13:18:34+00:00"
+            "time": "2026-11-24T18:01:43+00:00"
         },
         {
             "name": "symfony/runtime",
@@ -9650,16 +9801,16 @@
         },
         {
             "name": "symfony/security-core",
-            "version": "v8.1.6",
+            "version": "v8.1.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/security-core.git",
-                "reference": "efa0b10f82504d5710db3b53e234607a8ccbd2a1"
+                "reference": "552d9789caa4e6cfe1b0f2409ae04249343bac93"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/security-core/zipball/efa0b10f82504d5710db3b53e234607a8ccbd2a1",
-                "reference": "efa0b10f82504d5710db3b53e234607a8ccbd2a1",
+                "url": "https://api.github.com/repos/symfony/security-core/zipball/552d9789caa4e6cfe1b0f2409ae04249343bac93",
+                "reference": "552d9789caa4e6cfe1b0f2409ae04249343bac93",
                 "shasum": ""
             },
             "require": {
@@ -9709,7 +9860,7 @@
             "description": "Symfony Security Component - Core Library",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/security-core/tree/v8.1.6"
+                "source": "https://github.com/symfony/security-core/tree/v8.1.13"
             },
             "funding": [
                 {
@@ -9729,7 +9880,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-08-30T01:03:44+00:00"
+            "time": "2026-11-25T12:51:26+00:00"
         },
         {
             "name": "symfony/security-csrf",
@@ -9805,16 +9956,16 @@
         },
         {
             "name": "symfony/security-http",
-            "version": "v8.1.7",
+            "version": "v8.1.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/security-http.git",
-                "reference": "ad202cd2d434b5d72872739fad2b022a4327711a"
+                "reference": "f1f4429017bb2379a6a282cbb90fb52634550908"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/security-http/zipball/ad202cd2d434b5d72872739fad2b022a4327711a",
-                "reference": "ad202cd2d434b5d72872739fad2b022a4327711a",
+                "url": "https://api.github.com/repos/symfony/security-http/zipball/f1f4429017bb2379a6a282cbb90fb52634550908",
+                "reference": "f1f4429017bb2379a6a282cbb90fb52634550908",
                 "shasum": ""
             },
             "require": {
@@ -9828,12 +9979,14 @@
                 "symfony/service-contracts": "^2.5|^3"
             },
             "conflict": {
-                "symfony/http-client-contracts": "<3.0"
+                "symfony/http-client-contracts": "<3.0",
+                "symfony/rate-limiter": "<7.4.5|>=8,<8.0.5"
             },
             "require-dev": {
                 "psr/log": "^1|^2|^3",
                 "symfony/cache": "^7.4|^8.0",
                 "symfony/clock": "^7.4|^8.0",
+                "symfony/console": "^7.4|^8.0",
                 "symfony/expression-language": "^7.4|^8.0",
                 "symfony/http-client": "^7.4|^8.0",
                 "symfony/http-client-contracts": "^3.0",
@@ -9869,7 +10022,7 @@
             "description": "Symfony Security Component - HTTP Integration",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/security-http/tree/v8.1.7"
+                "source": "https://github.com/symfony/security-http/tree/v8.1.12"
             },
             "funding": [
                 {
@@ -9889,20 +10042,20 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-15T06:01:24+00:00"
+            "time": "2026-11-24T18:01:43+00:00"
         },
         {
             "name": "symfony/serializer",
-            "version": "v8.1.7",
+            "version": "v8.1.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/serializer.git",
-                "reference": "9a88015b4bb1a2bc5a3bbdf6ca3025444ba67321"
+                "reference": "64876a1e359955e31b7de07d795249e49bc4e7d0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/serializer/zipball/9a88015b4bb1a2bc5a3bbdf6ca3025444ba67321",
-                "reference": "9a88015b4bb1a2bc5a3bbdf6ca3025444ba67321",
+                "url": "https://api.github.com/repos/symfony/serializer/zipball/64876a1e359955e31b7de07d795249e49bc4e7d0",
+                "reference": "64876a1e359955e31b7de07d795249e49bc4e7d0",
                 "shasum": ""
             },
             "require": {
@@ -9968,7 +10121,7 @@
             "description": "Handles serializing and deserializing data structures, including object graphs, into array structures or other formats like XML and JSON.",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/serializer/tree/v8.1.7"
+                "source": "https://github.com/symfony/serializer/tree/v8.1.13"
             },
             "funding": [
                 {
@@ -9988,7 +10141,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-08T13:39:13+00:00"
+            "time": "2026-11-27T14:07:58+00:00"
         },
         {
             "name": "symfony/service-contracts",
@@ -11025,16 +11178,16 @@
         },
         {
             "name": "symfony/validator",
-            "version": "v8.1.7",
+            "version": "v8.1.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/validator.git",
-                "reference": "935b01a01cd0a7eaa8356a8db86d63ff1dce4873"
+                "reference": "97b6f185ada4de7f8da1e03b9bb2a3aa69e2dedf"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/validator/zipball/935b01a01cd0a7eaa8356a8db86d63ff1dce4873",
-                "reference": "935b01a01cd0a7eaa8356a8db86d63ff1dce4873",
+                "url": "https://api.github.com/repos/symfony/validator/zipball/97b6f185ada4de7f8da1e03b9bb2a3aa69e2dedf",
+                "reference": "97b6f185ada4de7f8da1e03b9bb2a3aa69e2dedf",
                 "shasum": ""
             },
             "require": {
@@ -11098,7 +11251,7 @@
             "description": "Provides tools to validate values",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/validator/tree/v8.1.7"
+                "source": "https://github.com/symfony/validator/tree/v8.1.13"
             },
             "funding": [
                 {
@@ -11118,7 +11271,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-09T19:52:34+00:00"
+            "time": "2026-11-25T12:51:26+00:00"
         },
         {
             "name": "symfony/var-dumper",
@@ -11376,16 +11529,16 @@
         },
         {
             "name": "symfony/yaml",
-            "version": "v8.1.6",
+            "version": "v8.1.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/yaml.git",
-                "reference": "0b4aa53a67f9fece88c665f1a1dadcfd25d93fe5"
+                "reference": "644371830ee15c591d6ee184738723cc58ca3de6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/yaml/zipball/0b4aa53a67f9fece88c665f1a1dadcfd25d93fe5",
-                "reference": "0b4aa53a67f9fece88c665f1a1dadcfd25d93fe5",
+                "url": "https://api.github.com/repos/symfony/yaml/zipball/644371830ee15c591d6ee184738723cc58ca3de6",
+                "reference": "644371830ee15c591d6ee184738723cc58ca3de6",
                 "shasum": ""
             },
             "require": {
@@ -11428,7 +11581,7 @@
             "description": "Loads and dumps YAML files",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/yaml/tree/v8.1.6"
+                "source": "https://github.com/symfony/yaml/tree/v8.1.13"
             },
             "funding": [
                 {
@@ -11448,7 +11601,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-08-30T01:03:44+00:00"
+            "time": "2026-11-27T13:27:33+00:00"
         },
         {
             "name": "tabling/table",
@@ -11456,21 +11609,30 @@
             "dist": {
                 "type": "path",
                 "url": "../Tabling",
-                "reference": "e42a781348a0150f25e9775b6faf2a67f80cf69a"
+                "reference": "646c32bd2f12fa5303e9382a4af83275c47d190c"
             },
             "require": {
                 "collectioning/collection": "dev-master",
+                "cruding/crud": "dev-master",
+                "easycorp/easyadmin-bundle": "^5.5",
+                "failing/failure": "dev-master",
+                "interfacing/interface": "dev-master",
+                "objecting/object": "dev-master",
                 "php": "^8.4",
                 "symfony/dependency-injection": "^8.1",
                 "symfony/framework-bundle": "^8.1",
                 "symfony/http-kernel": "^8.1",
-                "symfony/security-bundle": "^8.1"
+                "symfony/security-bundle": "^8.1",
+                "viewing/view": "dev-master"
             },
             "require-dev": {
                 "friendsofphp/php-cs-fixer": "^3.95",
                 "gating/gate": "dev-master",
                 "phpstan/phpstan": "^2.2",
-                "phpunit/phpunit": "^13.3"
+                "phpunit/phpunit": "^13.3",
+                "symfony/browser-kit": "^8.1",
+                "symfony/css-selector": "^8.1",
+                "symfony/panther": "^2.4"
             },
             "type": "symfony-bundle",
             "extra": {
@@ -11600,16 +11762,16 @@
         },
         {
             "name": "twig/html-extra",
-            "version": "v3.29.0",
+            "version": "v3.31.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/html-extra.git",
-                "reference": "7147611979df81edb78baf7d003860b72e335c3f"
+                "reference": "e25770102c1447ba769fedb76552864a7c82d900"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/html-extra/zipball/7147611979df81edb78baf7d003860b72e335c3f",
-                "reference": "7147611979df81edb78baf7d003860b72e335c3f",
+                "url": "https://api.github.com/repos/twigphp/html-extra/zipball/e25770102c1447ba769fedb76552864a7c82d900",
+                "reference": "e25770102c1447ba769fedb76552864a7c82d900",
                 "shasum": ""
             },
             "require": {
@@ -11619,7 +11781,7 @@
                 "twig/twig": "^3.13|^4.0"
             },
             "require-dev": {
-                "symfony/phpunit-bridge": "^6.4|^7.0"
+                "symfony/phpunit-bridge": "^7.4|^8.0"
             },
             "type": "library",
             "autoload": {
@@ -11652,7 +11814,7 @@
                 "twig"
             ],
             "support": {
-                "source": "https://github.com/twigphp/html-extra/tree/v3.29.0"
+                "source": "https://github.com/twigphp/html-extra/tree/v3.31.1"
             },
             "funding": [
                 {
@@ -11664,20 +11826,20 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-06T20:35:36+00:00"
+            "time": "2026-11-24T11:48:58+00:00"
         },
         {
             "name": "twig/twig",
-            "version": "v3.29.0",
+            "version": "v3.31.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/Twig.git",
-                "reference": "45a3c6e9224c3377a39c7b150bb29d5d97d2c75d"
+                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/Twig/zipball/45a3c6e9224c3377a39c7b150bb29d5d97d2c75d",
-                "reference": "45a3c6e9224c3377a39c7b150bb29d5d97d2c75d",
+                "url": "https://api.github.com/repos/twigphp/Twig/zipball/6f6ec372231b53d1d564567a78beb8844cafa132",
+                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132",
                 "shasum": ""
             },
             "require": {
@@ -11732,7 +11894,7 @@
             ],
             "support": {
                 "issues": "https://github.com/twigphp/Twig/issues",
-                "source": "https://github.com/twigphp/Twig/tree/v3.29.0"
+                "source": "https://github.com/twigphp/Twig/tree/v3.31.1"
             },
             "funding": [
                 {
@@ -11744,7 +11906,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-18T09:10:14+00:00"
+            "time": "2026-11-24T12:48:40+00:00"
         },
         {
             "name": "viewing/view",
@@ -11752,13 +11914,15 @@
             "dist": {
                 "type": "path",
                 "url": "../Viewing",
-                "reference": "4faf19c922ea075a41077e23b004dc92107f9467"
+                "reference": "e671ad8433fefe9169848efb705f9f97302a70e2"
             },
             "require": {
                 "collectioning/collection": "dev-master",
                 "cruding/crud": "dev-master",
                 "easycorp/easyadmin-bundle": "^5.5",
+                "failing/failure": "dev-master",
                 "interfacing/interface": "dev-master",
+                "nelmio/api-doc-bundle": "^5.0",
                 "objecting/object": "dev-master",
                 "php": "^8.4",
                 "psr/log": "^3.0",
@@ -11805,13 +11969,18 @@
             },
             "scripts": {
                 "test": [
-                    "phpunit"
+                    "@php -d sys_temp_dir=var vendor/bin/phpunit"
                 ],
                 "test:coverage": [
-                    "php -d xdebug.mode=coverage vendor/bin/phpunit --path-coverage --coverage-text=coverage.txt"
+                    "@php -d sys_temp_dir=var -d xdebug.mode=coverage vendor/bin/phpunit --path-coverage --coverage-text=coverage.txt"
                 ],
                 "test:behavioral-coverage": [
                     "php tool/behavioral-coverage.php"
+                ],
+                "diagnose:coverage-paths": [
+                    "@php -d xdebug.mode=coverage bin/cmcp-candidate-paths.php",
+                    "@php -d xdebug.mode=coverage bin/cmcp-classifier-paths.php",
+                    "@php -d xdebug.mode=coverage bin/cmcp-route-paths.php"
                 ],
                 "validate:prod": [
                     "composer validate --strict --no-check-all composer.prod.json"
@@ -11834,7 +12003,7 @@
             "license": [
                 "PolyForm-Noncommercial-1.0.0"
             ],
-            "description": "Smart Responsor Viewing/View component: central Symfony view boundary for neutral controller payloads, template fallback, and JSON fallback.",
+            "description": "Viewing/View component: central Symfony view boundary for neutral controller payloads, template fallback, and JSON fallback.",
             "transport-options": {
                 "symlink": true,
                 "relative": true
@@ -12797,7 +12966,7 @@
             "dist": {
                 "type": "path",
                 "url": "../Gating",
-                "reference": "069d3a9177e3263db6a60d671ab1e6a0b2c0ebb5"
+                "reference": "ceb0e47ae588a7b78996edec686d7ebf1707d1e1"
             },
             "require": {
                 "php": "^8.4",
@@ -12863,7 +13032,7 @@
             "license": [
                 "PolyForm-Noncommercial-1.0.0"
             ],
-            "description": "Smart Responsor Symfony-oriented executable ecosystem gate.",
+            "description": "Symfony-oriented executable gate for the multi-domain SaaS platform ecosystem.",
             "transport-options": {
                 "symlink": true,
                 "relative": true
