@@ -5,7 +5,7 @@
   "license": "PolyForm-Noncommercial-1.0.0",
   "require": {
     "php": "^8.4",
-    "cataloging/catalog": "dev-feature/cataloging-post-merge-20260921-v2",
+    "cataloging/catalog": "dev-master",
     "collectioning/collection": "dev-master",
     "cruding/crud": "dev-master",
     "tabling/table": "dev-master",
@@ -151,6 +151,16 @@
           "gating/gate": "dev-master"
         }
       }
+    },
+    {
+      "type": "path",
+      "options": {
+        "versions": {
+          "failing/failure": "dev-master"
+        },
+        "symlink": true
+      },
+      "url": "../Failing"
     }
   ],
   "minimum-stability": "dev",
