@@ -1,5 +1,11 @@
 # CMCP_CHANGELOG
 
+## Locating dependency transition — 2026-11-28
+
+- Exact Retailing base b876a49a6434c94a232c4423fde0ad81f4c58abf. Only locked reverse consumer requiring Locating dev-env/locating-l2. Both manifests now admit dev-master OR dev-env/locating-l2; existing locked c5d5c98 retained for safe transition. Composer native Locker::getContentHash refreshed content hash only; normalized Git diff proves all 184 package entries unchanged. Production manifest has no tracked production lock.
+- LocatingBundle, LocationDistanceServiceInterface and concrete distance service unchanged between c5d5c98 and signed 5c33480. Added actual distance integration test, no mock. Retailing unit catalog 58 tests / 307 assertions PASS with both installed old Locating and candidate source overlay on Host 7b84887 production graph; composer validate and PHP lint PASS. This is not standalone fresh locked install, canonical Locating admission or live provider validation. No broad updates or branch impersonation. CI deferred. Remove legacy alternative only after coordinated migration is verified.
+
+
 ## Windows canonical closure — 2026-11-28
 
 - Reviewed and integrated RC history from c6444c87674dee1b954bab72bc8a80cf7d857bbe with master f81a98e36d8adbfa6ab0737c052864d9b30b0f2e in signed merge 4c8a596dc2cf6db4684fcbd04399b1cf1fe6be68. Composer lock a6ea30b25d8c9c4716843943e77cc0ccc48ea8e0a9fd39fc4fa90e301d6bc7a2 retains 184 package identities; online audit reported zero advisories.

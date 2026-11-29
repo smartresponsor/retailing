@@ -598,6 +598,20 @@ final class RetailingBehaviorTest extends TestCase
         ));
     }
 
+    public function testServiceAreaMatchingWithCanonicalDistanceService(): void
+    {
+        $matcher = new RetailServiceAreaMatchService(
+            new \App\Locating\Service\Provider\Location\Runtime\Geo\LocationDistanceService(),
+        );
+        $origin = ['latitude' => 29.7604, 'longitude' => -95.3698];
+        $task = ['latitude' => 29.7704, 'longitude' => -95.3698];
+        $result = $matcher->match($task, ['mode' => 'radius', 'origin' => $origin, 'radiusMiles' => 1]);
+        self::assertNotNull($result);
+        self::assertSame('exact', $result['status']);
+        self::assertEqualsWithDelta(1112.0, $result['distanceMeters'], 5.0);
+        self::assertNull($matcher->match($task, ['mode' => 'radius', 'origin' => $origin, 'radiusMiles' => 0.5]));
+    }
+
     public function testServiceAreaMatching(): void
     {
         $distance = $this->createStub(LocationDistanceServiceInterface::class);
