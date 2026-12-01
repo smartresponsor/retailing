@@ -21,6 +21,15 @@ final class Version20260821050000 extends AbstractMigration
         $this->abortIf(!$this->connection->getDatabasePlatform() instanceof PostgreSQLPlatform, 'Retailing production schema requires PostgreSQL.');
         $this->abortIf(!$schema->hasTable('retail'), 'Retail table is required before canonical type paths can be added.');
 
+        $this->abortIf(!$schema->hasTable('catalog') || !$schema->hasTable('category'), 'Cataloging tables are required for Retailing classification.');
+        // Host composition can run the Cataloging physical-column transition first.
+        $catalog = $schema->getTable('catalog');
+        $category = $schema->getTable('category');
+        $catalogCode = $catalog->hasColumn('code') ? 'code' : 'object_code';
+        $categorySlug = $category->hasColumn('category_slug') ? 'category_slug' : 'slug';
+        $this->abortIf(!$catalog->hasColumn($catalogCode) || !$category->hasColumn($categorySlug), 'Cataloging classification columns are required.');
+        $this->abortIf($catalog->hasColumn('code') && $catalog->hasColumn('object_code'), 'Ambiguous Cataloging code columns; refusing classification migration.');
+
         $hasTypePath = $schema->getTable('retail')->hasColumn('type_path');
         $unresolvablePublished = (int) $this->connection->fetchOne($hasTypePath ? <<<'SQL'
 SELECT COUNT(*)
@@ -43,13 +52,13 @@ SQL);
             $this->addSql('ALTER TABLE retail ADD type_path VARCHAR(255) DEFAULT NULL');
         }
 
-        $this->addSql(<<<'SQL'
+        $this->addSql(sprintf(<<<'SQL'
 UPDATE retail AS retail
 SET type_path = replace(
         replace(
             CASE
-                WHEN category.path::text LIKE catalog.object_code || '.%' THEN substring(category.path::text FROM char_length(catalog.object_code) + 2)
-                ELSE category.slug
+                WHEN left(category.path::text, char_length(catalog.%1$s) + 1) = catalog.%1$s || '.' THEN substring(category.path::text FROM char_length(catalog.%1$s) + 2)
+                ELSE category.%2$s
             END,
             '_', '-'
         ),
@@ -62,7 +71,7 @@ WHERE retail.type_path IS NULL
   AND retail.category_id ~ '^[0-9]+$'
   AND category.id = CAST(retail.category_id AS INTEGER)
   AND category.depth > 0
-SQL);
+SQL, $catalogCode, $categorySlug));
 
         $this->addSql("UPDATE retail SET catalog_code = 'retailing' WHERE type_path IS NOT NULL AND catalog_code IS DISTINCT FROM 'retailing'");
 
